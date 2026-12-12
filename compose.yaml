@@ -26,7 +26,7 @@ x-env: &environment
   QUEUE_STALL_SECONDS: ${QUEUE_STALL_SECONDS:-600}
 services:
   postgres:
-    image: postgres:18.3-bookworm@sha256:80630f83606d8db77d30b3851b16a9f78be2d0d4dda6f7b82a1fdca5ebe3acba
+    image: postgres:18.7-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
     environment:
       POSTGRES_USER: ${POSTGRES_USER:-shipkudos}
       POSTGRES_DB: ${POSTGRES_DB:-shipkudos}

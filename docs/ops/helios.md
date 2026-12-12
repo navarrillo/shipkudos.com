@@ -28,7 +28,7 @@ Typical merge→live: CI 2.5–6 min + up to 10 min cron wait (fe63963: merged 2
 | `bin/backup.sh` | nightly backup wrapper + retention |
 | `caddy/shipkudos.caddy` | source of `/etc/caddy/sites/shipkudos.caddy` |
 | `logs/backup.log` | one line per backup run |
-Compose project `shipkudos`: `postgres` (18.3, volume `shipkudos_pgdata`, no host port), `web` (127.0.0.1:8020 only), `worker`.
+Compose project `shipkudos`: `postgres` (18.7, volume `shipkudos_pgdata`, no host port), `web` (127.0.0.1:8020 only), `worker`.
 
 ## 3. Common commands
 ```bash
