@@ -14,7 +14,11 @@ LABEL org.opencontainers.image.source="https://github.com/navarrillo/shipkudos.c
 LABEL org.opencontainers.image.revision=$APP_SHA
 ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1 APP_SHA=$APP_SHA HOSTNAME=0.0.0.0 PORT=3000
 WORKDIR /app
-RUN groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app && mkdir -p /app/.next/cache /app/uploads && chown -R app:app /app
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends --only-upgrade login passwd \
+  && rm -rf /var/lib/apt/lists/* \
+  && groupadd --gid 10001 app && useradd --uid 10001 --gid app --no-create-home app \
+  && mkdir -p /app/.next/cache /app/uploads && chown -R app:app /app
 COPY --from=build --chown=app:app /app/.next/standalone ./
 USER 10001:10001
 EXPOSE 3000
